@@ -50,6 +50,8 @@ abstract class Controller
 
     /**
      * Interrompt la requete si personne n'est connecte.
+     *
+     * @return array{id: int, nom: string, prenom: string, email: string, telephone: string, role: string}
      */
     protected function exigerConnexion(): array
     {
@@ -65,6 +67,8 @@ abstract class Controller
      *
      * Verifier le role ici, et non dans la vue, est essentiel : masquer un
      * bouton n'empeche personne de saisir l'URL directement.
+     *
+     * @return array{id: int, nom: string, prenom: string, email: string, telephone: string, role: string}
      */
     protected function exigerAdmin(): array
     {
