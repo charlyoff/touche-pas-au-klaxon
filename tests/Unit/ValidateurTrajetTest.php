@@ -13,7 +13,10 @@ use PHPUnit\Framework\TestCase;
  */
 final class ValidateurTrajetTest extends TestCase
 {
-    /** @return array<string, mixed> */
+    /**
+     * @param array<string, int|string> $remplacements
+     * @return array<string, mixed>
+     */
     private function trajetValide(array $remplacements = []): array
     {
         return array_merge([
