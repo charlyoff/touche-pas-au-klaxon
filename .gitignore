@@ -1,0 +1,9 @@
+/vendor/
+/node_modules/
+/.phpunit.cache/
+composer.lock
+package-lock.json
+
+# La configuration contient le mot de passe de la base : en production, elle
+# serait lue depuis des variables d'environnement.
+# /config/config.php

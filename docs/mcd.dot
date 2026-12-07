@@ -1,0 +1,51 @@
+digraph MCD {
+    rankdir=LR;
+    bgcolor="white";
+    node [fontname="Helvetica", fontsize=11];
+    edge [fontname="Helvetica", fontsize=10, color="#384050", arrowhead=none];
+
+    // --- Entites -------------------------------------------------
+    AGENCE [shape=none, margin=0, label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#00497c">
+        <TR><TD BGCOLOR="#00497c"><FONT COLOR="white"><B>AGENCE</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><U>id_agence</U></TD></TR>
+        <TR><TD ALIGN="LEFT">nom</TD></TR>
+      </TABLE>>];
+
+    UTILISATEUR [shape=none, margin=0, label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#00497c">
+        <TR><TD BGCOLOR="#00497c"><FONT COLOR="white"><B>UTILISATEUR</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><U>id_utilisateur</U></TD></TR>
+        <TR><TD ALIGN="LEFT">nom</TD></TR>
+        <TR><TD ALIGN="LEFT">prenom</TD></TR>
+        <TR><TD ALIGN="LEFT">telephone</TD></TR>
+        <TR><TD ALIGN="LEFT">email</TD></TR>
+        <TR><TD ALIGN="LEFT">mot_de_passe</TD></TR>
+        <TR><TD ALIGN="LEFT">role</TD></TR>
+      </TABLE>>];
+
+    TRAJET [shape=none, margin=0, label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#00497c">
+        <TR><TD BGCOLOR="#00497c"><FONT COLOR="white"><B>TRAJET</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT"><U>id_trajet</U></TD></TR>
+        <TR><TD ALIGN="LEFT">gdh_depart</TD></TR>
+        <TR><TD ALIGN="LEFT">gdh_arrivee</TD></TR>
+        <TR><TD ALIGN="LEFT">places_total</TD></TR>
+        <TR><TD ALIGN="LEFT">places_disponibles</TD></TR>
+      </TABLE>>];
+
+    // --- Associations --------------------------------------------
+    PART_DE  [shape=ellipse, style=filled, fillcolor="#f1f8fc", color="#0074c7", label="PART DE"];
+    ARRIVE_A [shape=ellipse, style=filled, fillcolor="#f1f8fc", color="#0074c7", label="ARRIVE À"];
+    PROPOSE  [shape=ellipse, style=filled, fillcolor="#f1f8fc", color="#0074c7", label="PROPOSE"];
+
+    // --- Liens et cardinalites -----------------------------------
+    TRAJET -> PART_DE   [taillabel="1,1", labeldistance=2.2, labelangle=18];
+    PART_DE -> AGENCE   [headlabel="0,n", labeldistance=2.2, labelangle=-18];
+
+    TRAJET -> ARRIVE_A  [taillabel="1,1", labeldistance=2.2, labelangle=18];
+    ARRIVE_A -> AGENCE  [headlabel="0,n", labeldistance=2.2, labelangle=-18];
+
+    UTILISATEUR -> PROPOSE [taillabel="0,n", labeldistance=2.4, labelangle=18];
+    PROPOSE -> TRAJET      [headlabel="1,1", labeldistance=2.4, labelangle=-18];
+}

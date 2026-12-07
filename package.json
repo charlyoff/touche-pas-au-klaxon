@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "sass": "^1.108.2"
+  },
+  "name": "touche-pas-au-klaxon",
+  "description": "Feuille de style de l'application (Sass + Bootstrap)",
+  "private": true,
+  "scripts": {
+    "build": "sass scss/app.scss public/assets/css/app.css --style=compressed --no-source-map",
+    "watch": "sass --watch scss/app.scss public/assets/css/app.css --no-source-map"
+  }
+}

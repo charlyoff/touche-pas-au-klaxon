@@ -1,0 +1,27 @@
+# Configuration de l'analyse statique.
+#
+# Le niveau 6 impose que tout soit type : parametres, retours, et contenu
+# des tableaux. C'est un bon compromis sur un projet de cette taille, et
+# c'est a partir de ce niveau que l'outil attrape les vraies erreurs
+# (propriete inexistante, retour null non gere, mauvais type d'argument).
+#
+# Lancement :  composer analyse
+#       ou  :  vendor/bin/phpstan analyse
+
+parameters:
+    level: 6
+
+    paths:
+        - src
+        - public
+        - tests
+
+    # Les vues sont des gabarits PHP/HTML : elles recoivent leurs variables
+    # par extract() et ne sont pas analysables utilement par l'outil.
+    excludePaths:
+        - views/*
+
+    # Les superglobales sont des tableaux de chaines non verifiees : les
+    # typer plus finement n'apporterait rien ici, la validation etant faite
+    # par App\Services\ValidateurTrajet.
+    treatPhpDocTypesAsCertain: false

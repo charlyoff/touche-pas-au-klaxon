@@ -1,0 +1,129 @@
+// =============================================================
+// Touche pas au klaxon — feuille de style principale
+//
+// L'entreprise prevoit d'autres sites intranet avec d'autres palettes.
+// Pour qu'un changement de couleurs reste une affaire de quelques lignes,
+// on surcharge les variables de Bootstrap AVANT de l'importer, au lieu de
+// reecrire ses regles apres coup. Chaque couleur n'est donc ecrite qu'une
+// seule fois, dans le bloc ci-dessous.
+// =============================================================
+
+// --- 1. La palette imposee par le client ---------------------
+$klaxon-fond:      #f1f8fc;
+$klaxon-bleu:      #0074c7;
+$klaxon-bleu-fonce:#00497c;
+$klaxon-ardoise:   #384050;
+$klaxon-rouge:     #cd2c2e;
+$klaxon-vert:      #82b864;
+
+// --- 2. Branchement sur les variables de Bootstrap -----------
+// Pour un autre site, il suffit de changer les six valeurs ci-dessus.
+$primary:   $klaxon-bleu;
+$secondary: $klaxon-ardoise;
+$success:   $klaxon-vert;
+$danger:    $klaxon-rouge;
+$light:     $klaxon-fond;
+$dark:      $klaxon-bleu-fonce;
+
+$body-bg:    $klaxon-fond;
+$body-color: $klaxon-ardoise;
+
+$border-radius: .5rem;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+// --- 3. Bootstrap --------------------------------------------
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+// --- 4. Les quelques composants propres a l'application ------
+
+// Le bandeau arrondi de la maquette fournie en annexe.
+.bandeau {
+    background-color: $white;
+    border: 2px solid $secondary;
+    border-radius: 50rem;
+    padding: .75rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.nom-appli {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $secondary;
+    text-decoration: none;
+
+    &:hover { color: $primary; }
+}
+
+.salutation { margin: 0 .5rem; }
+
+// Bouton du menu administrateur : present sur la maquette, absent de Bootstrap.
+.btn-menu {
+    @include button-variant($gray-600, $gray-600);
+}
+
+.titre-page {
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem;
+}
+
+// Message affiche apres une ecriture en base (cf. message_flash.png).
+.flash {
+    border-radius: $border-radius * 1.5;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.25rem;
+
+    &--succes { background-color: $gray-200; color: $secondary; }
+    &--erreur { background-color: tint-color($danger, 80%); color: shade-color($danger, 20%); }
+}
+
+.tableau-trajets {
+    thead th {
+        background-color: $secondary;
+        color: $white;
+        text-align: center;
+    }
+    tbody td { text-align: center; }
+
+    // Dans le tableau de bord, les trajets deja partis sont grises.
+    .trajet-passe { opacity: .55; }
+}
+
+// Les icones d'action sont des boutons de formulaire : on leur retire
+// l'apparence de bouton sans perdre l'accessibilite au clavier.
+.lien-icone {
+    background: none;
+    border: 0;
+    padding: 0 .25rem;
+    color: $primary;
+    text-decoration: none;
+
+    &:hover, &:focus-visible { color: $dark; }
+    &--danger { color: $danger; }
+    &--danger:hover, &--danger:focus-visible { color: shade-color($danger, 25%); }
+}
+
+.formulaire {
+    background-color: $white;
+    border-radius: $border-radius * 1.5;
+    padding: 1.5rem;
+    max-width: 60rem;
+}
+
+.carte-admin {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: $white;
+    border-radius: $border-radius * 1.5;
+    padding: 2rem;
+    text-decoration: none;
+    color: $secondary;
+
+    &:hover { box-shadow: $box-shadow; color: $primary; }
+
+    .chiffre {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: $primary;
+    }
+}
